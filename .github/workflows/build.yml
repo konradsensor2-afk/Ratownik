@@ -9,16 +9,10 @@ jobs:
   android:
     runs-on: ubuntu-latest
     steps:
-      - name: Check source access configuration
-        shell: bash
-        env:
-          SOURCE_TOKEN: ${{ secrets.SOKOL_READ_TOKEN }}
-        run: 'test -n "$SOURCE_TOKEN" || { echo "Missing SOKOL_READ_TOKEN repository secret"; exit 1; }'
       - uses: actions/checkout@v4
         with:
           repository: konradsensor2-afk/sokol
           ref: 39e3450505339fa8d85f454180ee93d3ee90cf15
-          token: ${{ secrets.SOKOL_READ_TOKEN }}
           persist-credentials: false
       - uses: actions/setup-java@v4
         with:
@@ -35,16 +29,10 @@ jobs:
   windows:
     runs-on: windows-latest
     steps:
-      - name: Check source access configuration
-        shell: bash
-        env:
-          SOURCE_TOKEN: ${{ secrets.SOKOL_READ_TOKEN }}
-        run: 'test -n "$SOURCE_TOKEN" || { echo "Missing SOKOL_READ_TOKEN repository secret"; exit 1; }'
       - uses: actions/checkout@v4
         with:
           repository: konradsensor2-afk/sokol
           ref: 39e3450505339fa8d85f454180ee93d3ee90cf15
-          token: ${{ secrets.SOKOL_READ_TOKEN }}
           persist-credentials: false
       - uses: actions/setup-dotnet@v4
         with:
