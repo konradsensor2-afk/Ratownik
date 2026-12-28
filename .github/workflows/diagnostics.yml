@@ -1,0 +1,16 @@
+name: Ratownik build environment
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  diagnostics:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "CCTVG runner ready"
+      - uses: actions/checkout@v4
+      - run: git rev-parse HEAD
+      - run: java -version
+      - run: dotnet --info
