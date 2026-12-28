@@ -1,0 +1,47 @@
+name: Ratownik test compilation
+on:
+  push:
+    paths: ['.github/workflows/build.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: konradsensor2-afk/sokol
+          ref: 39e3450505339fa8d85f454180ee93d3ee90cf15
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
+      - run: bash buduj-apk.sh cctvg
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Ratownik-APK-TEST
+          path: wynik/cctvg/cctvg-TEST.apk
+          if-no-files-found: error
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: konradsensor2-afk/sokol
+          ref: 39e3450505339fa8d85f454180ee93d3ee90cf15
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - run: dotnet build cctvg/windows/serwer -c Release -p:UseAppHost=false -o wynik/server
+      - run: dotnet build cctvg/windows/okno -c Release -p:PlatformTarget=x86 -o wynik/x86
+      - run: dotnet build cctvg/windows/okno -c Release -p:PlatformTarget=x64 -o wynik/x64
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Ratownik-Windows-TEST-binaries
+          path: wynik/
+          if-no-files-found: error
